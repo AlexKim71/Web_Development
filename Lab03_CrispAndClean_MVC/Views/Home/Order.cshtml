@@ -1,0 +1,55 @@
+@model Lab03_CrispAndClean_MVC.Models.CleaningOrder
+@{
+    ViewData["Title"] = "Оформлення замовлення — Хімчистка";
+    var services = ViewBag.Services as IEnumerable<Lab03_CrispAndClean_MVC.Models.CleaningServiceItem>
+                   ?? Enumerable.Empty<Lab03_CrispAndClean_MVC.Models.CleaningServiceItem>();
+}
+
+<div class="container py-4" style="max-width: 720px;">
+    <h1 class="h3 mb-3">Оформлення замовлення у хімчистці</h1>
+    <p class="text-muted">Заповніть дані для збереження замовлення у базі даних.</p>
+
+    <form asp-action="Order" method="post" class="card p-4 shadow-sm">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="CleaningServiceItemId" class="form-label">Оберіть послугу хімчистки</label>
+            <select asp-for="CleaningServiceItemId" class="form-select">
+                @foreach (var s in services)
+                {
+                    <option value="@s.Id">@s.Name — @s.Price грн (@s.TreatmentType)</option>
+                }
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="CustomerName" class="form-label"></label>
+            <input asp-for="CustomerName" class="form-control" placeholder="Іван Петренко" required />
+            <span asp-validation-for="CustomerName" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ContactPhone" class="form-label"></label>
+            <input asp-for="ContactPhone" class="form-control" placeholder="+380 (63) 000-00-00" required />
+            <span asp-validation-for="ContactPhone" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Address" class="form-label"></label>
+            <input asp-for="Address" class="form-control" placeholder="м. Одеса, вул. Пушкінська, 10" required />
+            <span asp-validation-for="Address" class="text-danger small"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Quantity" class="form-label"></label>
+            <input asp-for="Quantity" type="number" min="1" max="500" class="form-control" required />
+            <span asp-validation-for="Quantity" class="text-danger small"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Зберегти замовлення</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Назад до списку</a>
+        </div>
+    </form>
+</div>

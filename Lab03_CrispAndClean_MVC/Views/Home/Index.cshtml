@@ -1,0 +1,143 @@
+@model IEnumerable<Lab03_CrispAndClean_MVC.Models.CleaningServiceItem>
+@{
+    ViewData["Title"] = "Хімчистка — Каталог послуг та замовлення";
+    var orders = ViewBag.Orders as IEnumerable<Lab03_CrispAndClean_MVC.Models.CleaningOrder>
+                 ?? Enumerable.Empty<Lab03_CrispAndClean_MVC.Models.CleaningOrder>();
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-1">Хімчистка «Crisp &amp; Clean»</h1>
+            <p class="text-muted mb-0">Облік послуг хімчистки та прийом замовлень клієнтів (EF Core)</p>
+        </div>
+        <a asp-action="Order" class="btn btn-primary">+ Нове замовлення</a>
+    </div>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Message"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-light">
+            <strong>Таблиця послуг хімчистки</strong>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0 align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Послуга / Виріб</th>
+                            <th>Категорія</th>
+                            <th>Технологія</th>
+                            <th>Вартість</th>
+                            <th class="text-end">Дія</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Id</td>
+                                <td><strong>@item.Name</strong></td>
+                                <td>@item.Category</td>
+                                <td>@item.TreatmentType</td>
+                                <td>@item.Price грн</td>
+                                <td class="text-end">
+                                    <a asp-action="Order" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                                        Оформити замовлення
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-light">
+            <strong>Додати нову послугу до бази даних</strong>
+        </div>
+        <div class="card-body">
+            <form asp-action="AddService" method="post" class="row g-3">
+                @Html.AntiForgeryToken()
+                <div class="col-md-4">
+                    <label class="form-label">Назва послуги / виробу</label>
+                    <input type="text" name="Name" class="form-control" placeholder="Наприклад: Пальто кашемірове" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Категорія</label>
+                    <input type="text" name="Category" class="form-control" placeholder="Верхній одяг" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Технологія</label>
+                    <input type="text" name="TreatmentType" class="form-control" value="Делікатна хімчистка" required />
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label">Ціна (грн)</label>
+                    <input type="number" name="Price" class="form-control" min="1" value="500" required />
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-success">Зберегти послугу</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-light">
+            <strong>Журнал замовлень у базі даних</strong>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover mb-0 align-middle">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>№</th>
+                            <th>Клієнт</th>
+                            <th>Телефон</th>
+                            <th>Адреса</th>
+                            <th>Послуга</th>
+                            <th>К-сть</th>
+                            <th>Статус</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in orders)
+                        {
+                            <tr>
+                                <td>@order.OrderId</td>
+                                <td><strong>@order.CustomerName</strong></td>
+                                <td>@order.ContactPhone</td>
+                                <td>@order.Address</td>
+                                <td>@(order.CleaningServiceItem?.Name ?? $"Послуга #{order.CleaningServiceItemId}")</td>
+                                <td>@order.Quantity</td>
+                                <td>
+                                    <form asp-action="UpdateStatus" method="post" class="d-flex gap-1">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="orderId" value="@order.OrderId" />
+                                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                            <option value="Прийнято" selected="@(order.Status == "Прийнято")">Прийнято</option>
+                                            <option value="У роботі" selected="@(order.Status == "У роботі")">У роботі</option>
+                                            <option value="Готово до видачі" selected="@(order.Status == "Готово до видачі")">Готово до видачі</option>
+                                            <option value="Видано" selected="@(order.Status == "Видано")">Видано</option>
+                                        </select>
+                                    </form>
+                                </td>
+                                <td>@order.CreatedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
