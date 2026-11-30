@@ -1,15 +1,27 @@
 import React from "react";
 import { request } from "./api.js";
 
+const ALLOWED_CATEGORIES = ["Стандарт", "Напівлюкс", "Люкс", "Апартаменти"];
+
+function hasAtMostTwoDecimals(value) {
+  if (!Number.isFinite(value)) return false;
+  return Math.round(value * 100) / 100 === value;
+}
+
 class Room extends React.Component {
   render() {
     const { room, onRemove, disabled } = this.props;
+    const formattedPrice = Number(room.pricePerNight).toLocaleString("uk-UA", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
     return (
       <li className="room-item" style={{ marginBottom: "10px", padding: "10px", border: "1px solid #ccc" }}>
         <div>
           <strong>№{room.number}</strong> — {room.category} (Поверх: {room.floor}, Місткість: {room.capacity} осіб)
           <div>
-            <span>Ціна: {room.pricePerNight.toLocaleString("uk-UA")} грн/ніч | </span>
+            <span>Ціна: {formattedPrice} грн/ніч | </span>
             <span style={{ color: room.isAvailable ? "green" : "red", fontWeight: "bold" }}>
               {room.isAvailable ? "Доступний" : "Зайнятий"}
             </span>
@@ -48,22 +60,26 @@ class RoomForm extends React.Component {
     const capacity = Number(this.state.capacity);
     const floor = Number(this.state.floor);
     const pricePerNight = Number(this.state.pricePerNight);
-    const isAvailable = this.state.isAvailable;
+    const isAvailable = Boolean(this.state.isAvailable);
 
     if (!number || number.length > 10) {
       this.setState({ error: "Номер кімнати має бути від 1 до 10 символів." });
       return;
     }
-    if (capacity < 1 || capacity > 8) {
-      this.setState({ error: "Місткість: від 1 до 8 осіб." });
+    if (!ALLOWED_CATEGORIES.includes(category)) {
+      this.setState({ error: "Оберіть коректну категорію зі списку." });
       return;
     }
-    if (floor < 0 || floor > 50) {
-      this.setState({ error: "Поверх: від 0 до 50." });
+    if (!Number.isInteger(capacity) || capacity < 1 || capacity > 8) {
+      this.setState({ error: "Місткість: ціле число від 1 до 8 осіб." });
       return;
     }
-    if (pricePerNight < 1 || pricePerNight > 100000) {
-      this.setState({ error: "Вартість ночі: від 1 до 100000 грн." });
+    if (!Number.isInteger(floor) || floor < 0 || floor > 50) {
+      this.setState({ error: "Поверх: ціле число від 0 до 50." });
+      return;
+    }
+    if (!Number.isFinite(pricePerNight) || pricePerNight < 1 || pricePerNight > 100000 || !hasAtMostTwoDecimals(pricePerNight)) {
+      this.setState({ error: "Вартість ночі: від 1 до 100000 грн (до 2 знаків після коми)." });
       return;
     }
 
@@ -73,7 +89,7 @@ class RoomForm extends React.Component {
       category,
       capacity,
       floor,
-      pricePerNight,
+      pricePerNight: Math.round(pricePerNight * 100) / 100,
       isAvailable
     });
 
@@ -114,10 +130,9 @@ class RoomForm extends React.Component {
               value={this.state.category}
               onChange={(e) => this.setState({ category: e.target.value })}
             >
-              <option value="Стандарт">Стандарт</option>
-              <option value="Напівлюкс">Напівлюкс</option>
-              <option value="Люкс">Люкс</option>
-              <option value="Апартаменти">Апартаменти</option>
+              {ALLOWED_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
             </select>
           </div>
 
@@ -128,6 +143,7 @@ class RoomForm extends React.Component {
               type="number"
               min="1"
               max="8"
+              step="1"
               value={this.state.capacity}
               onChange={(e) => this.setState({ capacity: e.target.value })}
               required
@@ -141,6 +157,7 @@ class RoomForm extends React.Component {
               type="number"
               min="0"
               max="50"
+              step="1"
               value={this.state.floor}
               onChange={(e) => this.setState({ floor: e.target.value })}
               required
@@ -172,7 +189,7 @@ class RoomForm extends React.Component {
             </label>
           </div>
 
-          <button type="submit">Зберегти запис</button>
+          <button type="submit">Зберегти</button>
         </fieldset>
         {this.state.error && <p role="alert" style={{ color: "red" }}>{this.state.error}</p>}
       </form>
@@ -253,21 +270,26 @@ export class RoomsList extends React.Component {
 
   getFilteredRooms = () => {
     const { rooms, searchQuery, filterCategory, filterAvailable, sortByPrice } = this.state;
+    const normalizedQuery = searchQuery.toLowerCase().trim();
 
     return rooms
       .filter((r) => {
-        const matchesSearch = r.number.toLowerCase().includes(searchQuery.toLowerCase().trim());
+        const matchesSearch = normalizedQuery
+          ? String(r.number).toLowerCase().includes(normalizedQuery)
+          : true;
         const matchesCategory = filterCategory ? r.category === filterCategory : true;
         const matchesAvailable =
           filterAvailable === "all"
             ? true
             : filterAvailable === "available"
-            ? r.isAvailable
-            : !r.isAvailable;
+              ? Boolean(r.isAvailable)
+              : !r.isAvailable;
         return matchesSearch && matchesCategory && matchesAvailable;
       })
       .sort((a, b) =>
-        sortByPrice === "asc" ? a.pricePerNight - b.pricePerNight : b.pricePerNight - a.pricePerNight
+        sortByPrice === "asc"
+          ? Number(a.pricePerNight) - Number(b.pricePerNight)
+          : Number(b.pricePerNight) - Number(a.pricePerNight)
       );
   };
 
@@ -278,7 +300,7 @@ export class RoomsList extends React.Component {
 
     const totalAvailableCapacity = filteredRooms
       .filter((r) => r.isAvailable)
-      .reduce((sum, r) => sum + r.capacity, 0);
+      .reduce((sum, r) => sum + Number(r.capacity || 0), 0);
 
     return (
       <main style={{ padding: "20px", fontFamily: "Arial, sans-serif", maxWidth: "800px", margin: "0 auto" }}>
@@ -299,10 +321,9 @@ export class RoomsList extends React.Component {
             onChange={(e) => this.setState({ filterCategory: e.target.value })}
           >
             <option value="">Усі категорії</option>
-            <option value="Стандарт">Стандарт</option>
-            <option value="Напівлюкс">Напівлюкс</option>
-            <option value="Люкс">Люкс</option>
-            <option value="Апартаменти">Апартаменти</option>
+            {ALLOWED_CATEGORIES.map((cat) => (
+              <option key={cat} value={cat}>{cat}</option>
+            ))}
           </select>
           <select
             value={this.state.filterAvailable}
@@ -331,9 +352,10 @@ export class RoomsList extends React.Component {
           <p>Сумарна місткість доступних серед них: {totalAvailableCapacity} осіб</p>
         </div>
 
+        {loading && <p role="status">Завантаження...</p>}
         {busy && <p role="status">Виконується запит...</p>}
         {error && <p role="alert" style={{ color: "red" }}>{error}</p>}
-        {!loading && !error && filteredRooms.length === 0 && <p>Нічого не знайдено.</p>}
+        {!loading && !error && filteredRooms.length === 0 && <p>Список порожній.</p>}
 
         <ul style={{ listStyle: "none", padding: 0 }}>
           {filteredRooms.map((room) => (

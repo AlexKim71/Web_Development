@@ -1,10 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "q2OGa0LtItYMDUFB3j0UvcMm8yLd7KhkEPv2gThNljCXB6kVOZ6phXD16W6NGpVBPVTElFXt4zyUxUCKhgOOuw==",
+  "dgSpecHash": "mYGErP79QDg=",
   "success": true,
-  "projectFilePath": "/home/alex/dev-projects/ReactApp/ReactApp/ReactApp.csproj",
+  "projectFilePath": "/home/alex/dev-projects/Web_Development/ReactApp-Lab5/ReactApp/ReactApp.csproj",
   "expectedPackageFiles": [
-    "/home/alex/.nuget/packages/microsoft.aspnetcore.openapi/10.0.14/microsoft.aspnetcore.openapi.10.0.14.nupkg.sha512"
+    "/home/alex/.nuget/packages/microsoft.aspnetcore.openapi/8.0.11/microsoft.aspnetcore.openapi.8.0.11.nupkg.sha512",
+    "/home/alex/.nuget/packages/microsoft.openapi/1.4.3/microsoft.openapi.1.4.3.nupkg.sha512",
+    "/home/alex/.nuget/packages/microsoft.netcore.app.host.linux-x64/8.0.34/microsoft.netcore.app.host.linux-x64.8.0.34.nupkg.sha512"
   ],
   "logs": []
 }

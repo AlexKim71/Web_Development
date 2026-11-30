@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ReactApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bdb8b65dddde97f738bc86d5699b8b23f37c6670")]
 [assembly: System.Reflection.AssemblyProductAttribute("ReactApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ReactApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
