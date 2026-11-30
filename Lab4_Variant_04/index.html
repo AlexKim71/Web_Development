@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>ЛР4 — Туристична агенція (XML DOM)</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="loadxmldoc.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <h1>Туристична агенція «Travel&Enjoy»</h1>
+  <div id="statusMsg" class="status-msg status-success">Завантаження даних...</div>
+
+  <!-- Відбір та статистичні показники -->
+  <div class="card">
+    <h2>Фільтрація та аналіз</h2>
+    <div class="form-group">
+      <label for="filterCountry">Країна:</label>
+      <input type="text" id="filterCountry" placeholder="напр. Україна">
+    </div>
+    <div class="form-group">
+      <label for="filterMaxPrice">Максимальна ціна (грн):</label>
+      <input type="number" id="filterMaxPrice" placeholder="напр. 30000" step="0.01">
+    </div>
+    <button id="btnFilter">Застосувати фільтр</button>
+    <button id="btnResetFilter">Скинути</button>
+
+    <div style="margin-top: 15px;">
+      <strong>Результати аналізу вибірки:</strong>
+      <p id="statsOutput">Мінімальна ціна: - | Середня ціна: -</p>
+    </div>
+  </div>
+
+  <!-- Групові операції та керування -->
+  <div class="card">
+    <h2>Операції над даними</h2>
+    <div class="form-group">
+      <label for="increasePercent">Групове подорожчання (%):</label>
+      <input type="number" id="increasePercent" placeholder="10" step="0.1">
+    </div>
+    <button id="btnIncreasePrice">Застосувати подорожчання</button>
+    <button id="btnExport">Експортувати result.xml</button>
+  </div>
+
+  <!-- Таблиця -->
+  <div class="card">
+    <h2>Каталог турів (упорядковано за датою виїзду)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Назва тура</th>
+          <th>Країна</th>
+          <th>Транспорт</th>
+          <th>Дата виїзду</th>
+          <th>Тривалість (днів)</th>
+          <th>Ціна (грн)</th>
+          <th>Примітка</th>
+          <th>Дії</th>
+        </tr>
+      </thead>
+      <tbody id="tourRows"></tbody>
+    </table>
+  </div>
+
+  <!-- Додавання та редагування -->
+  <div class="card">
+    <h2>Додати новий тур</h2>
+    <form id="addTourForm">
+      <div class="form-group"><label>ID (напр. T009):</label><input type="text" id="addId" required></div>
+      <div class="form-group"><label>Назва:</label><input type="text" id="addTitle" required></div>
+      <div class="form-group"><label>Країна:</label><input type="text" id="addCountry" required></div>
+      <div class="form-group">
+        <label>Транспорт:</label>
+        <select id="addTransport" required>
+          <option value="bus">Автобус</option>
+          <option value="train">Потяг</option>
+          <option value="plane">Літак</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Дата виїзду:</label><input type="date" id="addDate" required></div>
+      <div class="form-group"><label>Тривалість (1-30):</label><input type="number" id="addDuration" min="1" max="30" required></div>
+      <div class="form-group"><label>Ціна (грн):</label><input type="number" id="addPrice" step="0.01" min="0.01" required></div>
+      <div class="form-group"><label>Примітка:</label><input type="text" id="addNote"></div>
+      <br>
+      <button type="submit">Зберегти новий тур</button>
+    </form>
+  </div>
+
+  <!-- Модальне вікно редагування запису -->
+  <div class="card" id="editCard" style="display:none; border: 2px solid #0d6efd;">
+    <h2>Редагування туру <span id="editTourIdTitle"></span></h2>
+    <form id="editTourForm">
+      <input type="hidden" id="editTourId">
+      <div class="form-group">
+        <label>Транспорт:</label>
+        <select id="editTransport">
+          <option value="bus">Автобус</option>
+          <option value="train">Потяг</option>
+          <option value="plane">Літак</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Ціна (грн):</label>
+        <input type="number" id="editPrice" step="0.01" min="0.01" required>
+      </div>
+      <button type="submit">Оновити запис</button>
+      <button type="button" id="btnCancelEdit" class="danger">Скасувати</button>
+    </form>
+  </div>
+</body>
+</html>

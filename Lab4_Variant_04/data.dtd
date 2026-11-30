@@ -1,0 +1,12 @@
+<!ELEMENT travelAgency (tours)>
+<!ELEMENT tours (tour+)>
+<!ELEMENT tour (title, country, departureDate, durationDays, price, note?)>
+<!ATTLIST tour
+  id ID #REQUIRED
+  transport (bus | train | plane) #REQUIRED>
+<!ELEMENT title (#PCDATA)>
+<!ELEMENT country (#PCDATA)>
+<!ELEMENT departureDate (#PCDATA)>
+<!ELEMENT durationDays (#PCDATA)>
+<!ELEMENT price (#PCDATA)>
+<!ELEMENT note (#PCDATA)>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<travelAgency xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:noNamespaceSchemaLocation="../data.xsd">
+  <tours>
+    <tour id="T102" transport="bus">
+      <title>Большой балканский маршрут</title>
+      <country>Болгария</country>
+      <departureDate>2026-07-01</departureDate>
+      <durationDays>31</durationDays>
+      <price>24500.00</price>
+      <note>Ошибочный пример: превышен лимит 30 дней</note>
+    </tour>
+  </tours>
+</travelAgency>

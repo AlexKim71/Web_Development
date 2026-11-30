@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<travelAgency xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:noNamespaceSchemaLocation="../data.xsd">
+  <tours>
+    <tour id="T103" transport="train">
+      <title>Весенний экспресс в Краков</title>
+      <country>Польша</country>
+      <departureDate>2026-02-30</departureDate>
+      <durationDays>5</durationDays>
+      <price>11200.50</price>
+      <note>Ошибочный пример: некорректная календарная дата</note>
+    </tour>
+  </tours>
+</travelAgency>

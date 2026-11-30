@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<travelAgency xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:noNamespaceSchemaLocation="../data.xsd">
+  <tours>
+    <tour id="T105" transport="plane">
+      <title>Тур без обязательного поля country</title>
+      <departureDate>2026-08-12</departureDate>
+      <durationDays>8</durationDays>
+      <price>27800.00</price>
+    </tour>
+    <tour id="T106" transport="train">
+      <title>Тур с нарушенным порядком тегов</title>
+      <country>Австрия</country>
+      <departureDate>2026-09-05</departureDate>
+      <price>19600.00</price>
+      <durationDays>6</durationDays>
+    </tour>
+  </tours>
+</travelAgency>

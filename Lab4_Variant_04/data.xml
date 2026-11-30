@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<travelAgency>
+  <tours>
+    <tour id="T001" transport="bus">
+      <title>Карпатські вершини та водоспади</title>
+      <country>Україна</country>
+      <departureDate>2026-12-10</departureDate>
+      <durationDays>5</durationDays>
+      <price>6400.00</price>
+      <note>Виїзд з Одеси</note>
+    </tour>
+    <tour id="T002" transport="plane">
+      <title>Сонячний острів Крит</title>
+      <country>Греція</country>
+      <departureDate>2026-12-18</departureDate>
+      <durationDays>7</durationDays>
+      <price>24850.50</price>
+    </tour>
+    <tour id="T003" transport="train">
+      <title>Різдвяний Відень та Зальцбург</title>
+      <country>Австрія</country>
+      <departureDate>2026-12-22</departureDate>
+      <durationDays>6</durationDays>
+      <price>18900.00</price>
+      <note>Екскурсія старим містом включена</note>
+    </tour>
+    <tour id="T004" transport="bus">
+      <title>Уїк-енд у Будапешті</title>
+      <country>Угорщина</country>
+      <departureDate>2026-12-27</departureDate>
+      <durationDays>1</durationDays>
+      <price>4250.75</price>
+      <note>Мінімальна тривалість 1 день</note>
+    </tour>
+    <tour id="T005" transport="plane">
+      <title>Античний Рим та Флоренція</title>
+      <country>Італія</country>
+      <departureDate>2027-01-05</departureDate>
+      <durationDays>8</durationDays>
+      <price>29500.00</price>
+    </tour>
+    <tour id="T006" transport="train">
+      <title>Альпійська панорама Швейцарії</title>
+      <country>Швейцарія</country>
+      <departureDate>2027-01-14</departureDate>
+      <durationDays>10</durationDays>
+      <price>41200.25</price>
+      <note>Панорамний потяг</note>
+    </tour>
+    <tour id="T007" transport="bus">
+      <title>Замки та озера Закарпаття</title>
+      <country>Україна</country>
+      <departureDate>2027-01-20</departureDate>
+      <durationDays>4</durationDays>
+      <price>5300.00</price>
+    </tour>
+    <tour id="T008" transport="plane">
+      <title>Великий європейський вояж</title>
+      <country>Іспанія</country>
+      <departureDate>2027-02-01</departureDate>
+      <durationDays>30</durationDays>
+      <price>58999.90</price>
+      <note>Максимальна тривалість 30 днів</note>
+    </tour>
+  </tours>
+</travelAgency>

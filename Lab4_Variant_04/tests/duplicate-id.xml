@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<travelAgency xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:noNamespaceSchemaLocation="../data.xsd">
+  <tours>
+    <tour id="T104" transport="plane">
+      <title>Уикенд в Риме</title>
+      <country>Италия</country>
+      <departureDate>2026-05-10</departureDate>
+      <durationDays>4</durationDays>
+      <price>18900.00</price>
+    </tour>
+    <tour id="T104" transport="bus">
+      <title>Дубликат идентификатора в Прагу</title>
+      <country>Чехия</country>
+      <departureDate>2026-05-18</departureDate>
+      <durationDays>6</durationDays>
+      <price>14300.00</price>
+      <note>Ошибочный пример: повторяющийся атрибут id</note>
+    </tour>
+  </tours>
+</travelAgency>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<travelAgency xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:noNamespaceSchemaLocation="../data.xsd">
+  <tours>
+    <tour id="T101" transport="plane">
+      <title>Антикризовый тур в Стамбул</title>
+      <country>Турция</country>
+      <departureDate>2026-06-15</departureDate>
+      <durationDays>7</durationDays>
+      <price>-500.00</price>
+      <note>Ошибочный пример: отрицательная цена</note>
+    </tour>
+  </tours>
+</travelAgency>

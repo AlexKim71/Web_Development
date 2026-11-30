@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:simpleType name="NonEmptyStringType">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:whiteSpace value="collapse"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TransportType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="bus"/>
+      <xs:enumeration value="train"/>
+      <xs:enumeration value="plane"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="DurationDaysType">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="30"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PriceType">
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:element name="travelAgency">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="tours">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="tour" maxOccurs="unbounded">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="title" type="NonEmptyStringType"/>
+                    <xs:element name="country" type="NonEmptyStringType"/>
+                    <xs:element name="departureDate" type="xs:date"/>
+                    <xs:element name="durationDays" type="DurationDaysType"/>
+                    <xs:element name="price" type="PriceType"/>
+                    <xs:element name="note" type="xs:string" minOccurs="0"/>
+                  </xs:sequence>
+                  <xs:attribute name="id" type="xs:ID" use="required"/>
+                  <xs:attribute name="transport" type="TransportType" use="required"/>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
