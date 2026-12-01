@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/alex/dev-projects/Lab6/AngularApi/AngularApi.csproj",
+      "projectUniqueName": "/home/alex/dev-projects/Web_Development/Lab_06_Hotel_Room_Management/AngularApi/AngularApi.csproj",
       "projectName": "AngularApi",
-      "projectPath": "/home/alex/dev-projects/Lab6/AngularApi/AngularApi.csproj",
+      "projectPath": "/home/alex/dev-projects/Web_Development/Lab_06_Hotel_Room_Management/AngularApi/AngularApi.csproj",
       "packagesPath": "/home/alex/.nuget/packages/",
-      "outputPath": "/home/alex/dev-projects/Lab6/AngularApi/obj/",
+      "outputPath": "/home/alex/dev-projects/Web_Development/Lab_06_Hotel_Room_Management/AngularApi/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/alex/.nuget/NuGet/NuGet.Config"

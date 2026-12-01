@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AngularApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0b40a79980b566ea1e29cc436706ca5a533f82b1")]
 [assembly: System.Reflection.AssemblyProductAttribute("AngularApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AngularApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using AngularApi.Models;
+
 namespace AngularApi.Controllers;
 
 [ApiController]
@@ -21,7 +22,6 @@ public sealed class RoomsController : ControllerBase
         Seed("402", "Люкс", 4, 4, 7500m, false)
     };
 
-    // Початкові навчальні дані; ідентифікатор створює сервер.
     private static Room Seed(string number, string category, int capacity,
         int floor, decimal price, bool available) => new()
     {
@@ -37,25 +37,43 @@ public sealed class RoomsController : ControllerBase
     [HttpGet]
     public ActionResult<Room[]> Get()
     {
-        lock (Gate) { return Ok(Data.ToArray()); }
+        lock (Gate)
+        {
+            return Ok(Data.ToArray());
+        }
     }
 
     [HttpPost]
     public ActionResult<Room> Post([FromBody] RoomInput input)
     {
+        if (!ModelState.IsValid)
+        {
+            return BadRequest(ModelState);
+        }
+
         string number = input.Number.Trim();
         if (number.Length < 1 || number.Length > 10)
-            return BadRequest(new { detail =
-                "Номер після обрізання пробілів: 1–10 символів." });
+        {
+            return BadRequest(new { detail = "Номер після обрізання пробілів: 1–10 символів." });
+        }
+
         if (decimal.Round(input.PricePerNight, 2) != input.PricePerNight)
-            return BadRequest(new { detail =
-                "Вартість ночі: не більше двох знаків після коми." });
+        {
+            return BadRequest(new { detail = "Вартість ночі: не більше двох знаків після коми." });
+        }
+
+        if (input.PricePerNight < 1m || input.PricePerNight > 100000m)
+        {
+            return BadRequest(new { detail = "Вартість ночі: від 1 до 100000 грн." });
+        }
+
         lock (Gate)
         {
-            if (Data.Any(r => string.Equals(r.Number, number,
-                    StringComparison.OrdinalIgnoreCase)))
-                return Conflict(new { detail =
-                    "Кімната з таким номером вже існує." });
+            if (Data.Any(r => string.Equals(r.Number, number, StringComparison.OrdinalIgnoreCase)))
+            {
+                return Conflict(new { detail = "Кімната з таким номером вже існує." });
+            }
+
             var room = new Room
             {
                 Id = Guid.NewGuid().ToString(),
@@ -66,8 +84,9 @@ public sealed class RoomsController : ControllerBase
                 PricePerNight = input.PricePerNight,
                 IsAvailable = input.IsAvailable
             };
+
             Data.Add(room);
-            return Ok(room);
+            return CreatedAtAction(nameof(Get), new { id = room.Id }, room);
         }
     }
 
@@ -77,8 +96,11 @@ public sealed class RoomsController : ControllerBase
         lock (Gate)
         {
             var room = Data.FirstOrDefault(r => r.Id == id);
-            if (room is null) return NotFound(new
-                { detail = "Запис не знайдено." });
+            if (room is null)
+            {
+                return NotFound(new { detail = "Запис не знайдено." });
+            }
+
             Data.Remove(room);
             return Ok(room);
         }

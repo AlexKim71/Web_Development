@@ -3,7 +3,7 @@
 ### 1. GET — початковий список (200)
 GET {{host}}/api/rooms
 
-### 2. POST — коректний запис (200)
+### 2. POST — коректний запис (201 Created)
 POST {{host}}/api/rooms
 Content-Type: application/json
 
@@ -27,7 +27,7 @@ Content-Type: application/json
 
 { "number": " 101 ", "category": "Комфорт", "capacity": 2, "floor": 1, "pricePerNight": 1800, "isAvailable": true }
 
-### 6. POST — поверх 0 дозволений (200)
+### 6. POST — поверх 0 дозволений (201 Created)
 POST {{host}}/api/rooms
 Content-Type: application/json
 
