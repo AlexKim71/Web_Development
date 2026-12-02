@@ -86,7 +86,7 @@ public sealed class RoomsController : ControllerBase
             };
 
             Data.Add(room);
-            return CreatedAtAction(nameof(Get), new { id = room.Id }, room);
+            return Ok(room);
         }
     }
 
